@@ -203,7 +203,8 @@
 							<DelimeterType>NO_DELIMETER</DelimeterType>
 						</ParameterEditor>
 					</Properties>                 
-				</Variable>
+				</Variable>
+
 				<Variable Class="PlainVariable">
 					<Id>1910000000001</Id>
 					<Name><![CDATA[n_CollaudoOK]]></Name>
@@ -16108,7 +16109,8 @@
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>-3380</X><Y>-179</Y></Point>
 					</Points>
-				</Connector>
+				</Connector>
+
 				<Connector>
 					<Id>1910000000401</Id>
 					<Name><![CDATA[conn_QC_1]]></Name>
@@ -109586,7 +109588,8 @@
 					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
 					<QuantityColumn>
 					</QuantityColumn>
-				</EmbeddedObject>
+				</EmbeddedObject>
+
 
 				<EmbeddedObject>
 					<Id>1910000000003</Id>
@@ -137833,11 +137836,7 @@
 					<LimitNumberOfTransporters>false</LimitNumberOfTransporters>
 					<LimitNumberOfTransportersValue>10</LimitNumberOfTransportersValue>
 				</Path>
-			</Presentation>
-
-					<Z>0</Z>
-
-				<RectangleNode>
+<RectangleNode>
 					<Id>1910000000301</Id>
 					<Name><![CDATA[RICARICO_9]]></Name>
 					<X>1952</X><Y>625</Y>
@@ -138070,6 +138069,9 @@
 					<LimitNumberOfTransporters>false</LimitNumberOfTransporters>
 					<LimitNumberOfTransportersValue>10</LimitNumberOfTransportersValue>
 				</Path>
+			</Presentation>
+
+					<Z>0</Z>
 				</Network>
 				<RackStorage>
 					<Id>1800000002746</Id>
