@@ -19079,7 +19079,7 @@
 						<Parameter>
 							<Name><![CDATA[type]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[self.RESOURCE_STATIONARY]]></Code>
+								<Code><![CDATA[self.RESOURCE_STATIC]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -19379,7 +19379,7 @@
 						<Parameter>
 							<Name><![CDATA[type]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[self.RESOURCE_STATIONARY]]></Code>
+								<Code><![CDATA[self.RESOURCE_STATIC]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
