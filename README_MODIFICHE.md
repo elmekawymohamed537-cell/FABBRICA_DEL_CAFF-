@@ -166,3 +166,31 @@ flowchart TD
     SELP0 --> MOVF[move_To_PF] --> SPF[store_PF] --> RPF[retrieve_PF]
     RPF --> IMB[imballo] --> BAI[baias] --> WSP[wait_Spediti<br/>nessun Sink: si accumulano]
 ```
+
+---
+
+## 7. PERCHÉ VEDI I MULETTI FERMI E NESSUN SCARICO (importante)
+
+Il modello segue un **calendario settimanale** (1 giorno = 3600 s di simulazione):
+
+| Giorno | Tempo sim | Cosa succede |
+|---|---|---|
+| Lunedì | 0 – 3600 | SOLO picking/imballaggio/spedizione. **Nessun camion, magazzino MP fermo** |
+| Martedì | 3600 – 7200 | Arrivano 114 pallet UDC1 (1 ogni 30 s) → scarico baie + stoccaggio |
+| Mercoledì | 7200 – 10800 | Solo produzione; il magazzino MP inizia a rilasciare (catena 1) |
+| Giovedì | 10800 – 14400 | Arrivano 24+16 pallet (UDC2/UDC3) + rilasci catene 2/3 |
+| Venerdì | 14400 – 18000 | Solo spedizioni |
+
+Quindi **lunedì i transpallet MP sono parcheggiati per progetto**: non hanno compiti finché non arriva merce (da t=3600). Gli eventi di arrivo hanno la prima occorrenza a t=3600/10800, non a t=0.
+
+Come osservare la simulazione:
+- **Virtual time (as fast as possible)**: la settimana intera scorre in pochi secondi → lo stato finale mostra tutto parcheggiato. Non è un blocco: è la fine.
+- Per **vedere l'attività**: usa la modalità virtuale e regola lo **slider di velocità dell'animazione**, oppure guarda la riga di testo del monitor (mostra il giorno corrente, es. "MARTEDÌ (2/5) - ARRIVO MERCE + SCARICO CAMION").
+- Lo "scarico camion" nel modello = i pallet che compaiono alle baie `BAIA_D_S_1..3` e vengono presi in carico dai 3 operatori di scarico. Non esistono agenti-camion animati: se li vuoi, è una nuova feature.
+
+Cosa alimenta il picking: la sorgente `sourceStockMP` inietta 1 pallet ogni 75 s direttamente in `buf_StockMP` — rappresenta il **giacimento iniziale** di MP, non il prelievo reale dai rack. Per questo l'inventario MP non cala col picking: è una scelta di modello, non un bug.
+
+Leve consigliate (da validare):
+- `fleet_TranspalletSL` (2 unità) serve **43 blocchi** move: è il vero collo di sistema. Valuta capacity 3–4.
+- `transporterFleet1` (1 retrattile) fa 6 store/retrieve MP: se martedì vedi code in `buf_InMP`, portala a 2.
+- I transpallet MP lavorano solo martedì/giovedì per progetto: se li vuoi attivi anche gli altri giorni, serve ridisegnare il calendario arrivi.
