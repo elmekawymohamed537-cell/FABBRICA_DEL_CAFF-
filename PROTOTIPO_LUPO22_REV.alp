@@ -16502,7 +16502,7 @@
 						</RecurrenceCode>
 						<Condition><![CDATA[false]]></Condition>
 					</Properties>
-					<Action><![CDATA[nPickTick++; double t = time(); if (t >= 3700.0 && wait_StockMP_1.size() > 0 && nPickTick % 2 == 0) { wait_StockMP_1.free(wait_StockMP_1.get(0)); } if (t >= 10900.0 && wait_StockMP_2.size() > 0 && nPickTick % 4 == 0) { wait_StockMP_2.free(wait_StockMP_2.get(0)); } if (t >= 10900.0 && wait_StockMP_3.size() > 0 && nPickTick % 6 == 0) { wait_StockMP_3.free(wait_StockMP_3.get(0)); }]]></Action>
+					<Action><![CDATA[nPickTick++; double t = time(); if (t >= 3700.0 && wait_StockMP_1.size() > 0) { wait_StockMP_1.free(wait_StockMP_1.get(0)); } if (t >= 10900.0 && wait_StockMP_2.size() > 0 && nPickTick % 2 == 0) { wait_StockMP_2.free(wait_StockMP_2.get(0)); } if (t >= 10900.0 && wait_StockMP_3.size() > 0 && nPickTick % 3 == 0) { wait_StockMP_3.free(wait_StockMP_3.get(0)); }]]></Action>
 				</Event>
 				<Event>
 					<Id>1800000001694</Id>
@@ -19079,7 +19079,7 @@
 						<Parameter>
 							<Name><![CDATA[type]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[self.RESOURCE_MOVING]]></Code>
+								<Code><![CDATA[self.RESOURCE_STATIONARY]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -19379,7 +19379,7 @@
 						<Parameter>
 							<Name><![CDATA[type]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[self.RESOURCE_MOVING]]></Code>
+								<Code><![CDATA[self.RESOURCE_STATIONARY]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
